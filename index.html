@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTK - HaitiTok</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#07132f;color:white;font-family:Arial,sans-serif}
+header{background:#091c49;border-bottom:3px solid #ed2548;padding:15px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{font-size:30px;font-weight:1000;font-style:italic;background:linear-gradient(135deg,#fff 35%,#ed2949 36%,#ed2949 55%,#2477ff 56%);color:transparent;background-clip:text}
+.brand h1{font-size:25px;margin:0}
+.brand h1 span{color:#ed2949}
+.brand small{color:#b9caff}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px;background:#173c83;color:white;font-weight:bold}
+.login{background:#e72d4c}
+main{max-width:650px;margin:auto;padding:15px}
+.tabs{display:flex;gap:8px;margin:15px 0}
+.tabs button{flex:1;background:#142953}
+.tabs button.active{background:#e72d4c}
+.post{position:relative;min-height:490px;border-radius:19px;overflow:hidden;background:linear-gradient(150deg,#0646aa,#09183c 55%,#b21d42);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}
+.flag{font-size:75px}
+.logo-big{font-size:85px;font-weight:1000;font-style:italic;text-shadow:0 4px 15px #000}
+.logo-big span{color:#ed2949}
+.post h2{font-size:27px}
+.slogan{background:#d92749;padding:9px;border-radius:30px;font-weight:bold}
+.info{margin-top:15px}
+.actions{display:flex;justify-content:space-around;margin:12px 0}
+.actions button{background:transparent;font-size:16px}
+.publish{width:100%;background:linear-gradient(90deg,#ed2548,#a90c35);font-size:17px;padding:16px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0c1d42;border-top:1px solid #36528a;display:flex;justify-content:space-around;padding:12px 2px}
+nav button{background:transparent;font-size:12px;padding:5px}
+footer{height:70px}
+#preview{width:100%;max-height:350px;margin-top:12px;border-radius:12px}
+@media(max-width:420px){.brand h1{font-size:20px}.mark{font-size:25px}.post{min-height:420px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">
+  <div class="mark">HTK</div>
+  <div><h1>Haiti<span>Tok</span></h1><small>Kreye • Pataje • Pwofite</small></div>
+ </div>
+ <button class="login" onclick="alert('Paj koneksyon ap vini!')">Konekte</button>
+</header>
+
+<main>
+ <div class="tabs">
+  <button class="active" onclick="changeTab(this)">▶ Pou ou</button>
+  <button onclick="changeTab(this)">Abònman</button>
+  <button onclick="changeTab(this)">Dekouvri</button>
+ </div>
+
+ <section class="post">
+  <div>
+   <div class="flag">🇭🇹</div>
+   <div class="logo-big">HT<span>K</span></div>
+   <h2>HaitiTok</h2>
+   <div class="slogan">Kreye • Pataje • Pwofite</div>
+   <p>Byenveni nan kominote nou an!</p>
+   <p>🌍 Yon sèl kominote, tout mond lan.</p>
+   <div style="font-size:25px">🔵 🔴 ⚪</div>
+  </div>
+ </section>
+
+ <div class="info">
+  <b>@HaitiTok_Official 🇭🇹</b>
+  <p>Ann kreye, pataje epi grandi ansanm! #HTK #HaitiTok</p>
+ </div>
+
+ <div class="actions">
+  <button onclick="like(this)">♡ 0</button>
+  <button onclick="alert('Kòmantè ap vini!')">💬 Kòmante</button>
+  <button onclick="share()">↗ Pataje</button>
+ </div>
+
+ <button class="publish" onclick="document.getElementById('video').click()">＋ Pibliye yon videyo</button>
+ <input id="video" type="file" accept="video/*" hidden onchange="showVideo(this)">
+ <video id="preview" controls hidden></video>
+ <div id="status"></div>
+</main>
+<footer></footer>
+<nav>
+ <button onclick="location.reload()">⌂<br>Akèy</button>
+ <button onclick="alert('Dekouvri ap vini!')">⌕<br>Dekouvri</button>
+ <button onclick="document.getElementById('video').click()">＋<br>Kreye</button>
+ <button onclick="alert('Mesaj ap vini!')">✉<br>Mesaj</button>
+ <button onclick="alert('Pwofil ap vini!')">●<br>Pwofil</button>
+</nav>
+<script>
+function changeTab(btn){
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+}
+function like(btn){
+ let n=Number(btn.dataset.count||0)+1;
+ btn.dataset.count=n;
+ btn.innerText='♥ '+n;
+}
+function share(){
+ if(navigator.share) navigator.share({title:'HaitiTok HTK',url:location.href});
+ else alert('Pataje lyen HaitiTok la ak zanmi ou!');
+}
+function showVideo(input){
+ if(!input.files.length)return;
+ let url=URL.createObjectURL(input.files[0]);
+ let v=document.getElementById('preview');
+ v.src=url;v.hidden=false;
+ document.getElementById('status').innerText='Videyo chwazi pou demonstrasyon. Upload sou sèvè poko aktive.';
+}
+</script>
+</body>
+</html>
