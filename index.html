@@ -4,95 +4,158 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07132f">
 <title>HTK - HaitiTok</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#07132f;color:white;font-family:Arial,sans-serif}
-header{background:#091c49;border-bottom:3px solid #ed2548;padding:15px;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:12px}
-.mark{font-size:30px;font-weight:1000;font-style:italic;background:linear-gradient(135deg,#fff 35%,#ed2949 36%,#ed2949 55%,#2477ff 56%);color:transparent;background-clip:text}
-.brand h1{font-size:25px;margin:0}
-.brand h1 span{color:#ed2949}
-.brand small{color:#b9caff}
-button{cursor:pointer;border:0;border-radius:10px;padding:11px;background:#173c83;color:white;font-weight:bold}
-.login{background:#e72d4c}
-main{max-width:650px;margin:auto;padding:15px}
-.tabs{display:flex;gap:8px;margin:15px 0}
-.tabs button{flex:1;background:#142953}
-.tabs button.active{background:#e72d4c}
-.post{position:relative;min-height:490px;border-radius:19px;overflow:hidden;background:linear-gradient(150deg,#0646aa,#09183c 55%,#b21d42);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}
-.flag{font-size:75px}
-.logo-big{font-size:85px;font-weight:1000;font-style:italic;text-shadow:0 4px 15px #000}
-.logo-big span{color:#ed2949}
-.post h2{font-size:27px}
-.slogan{background:#d92749;padding:9px;border-radius:30px;font-weight:bold}
-.info{margin-top:15px}
+header{position:sticky;top:0;z-index:5;background:#102858;padding:13px 17px;border-bottom:3px solid #ed2949;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:29px;font-weight:1000;font-style:italic}
+.logo span{color:#ed2949}
+.sub{font-size:11px;color:#d5e2ff}
+button{border:0;border-radius:10px;padding:12px;background:#1d4387;color:white;font-weight:bold;cursor:pointer}
+.red{background:#e72d4c}
+main{max-width:600px;margin:auto;padding:15px}
+.page{display:none}
+.page.active{display:block}
+.panel{background:#10234b;border:1px solid #294a80;border-radius:17px;padding:20px;margin:15px 0}
+.hero{text-align:center;background:linear-gradient(145deg,#0754ad,#101a40 60%,#b21e43);padding:35px 15px;border-radius:18px}
+.hero .logo{font-size:85px}
+.hero h2{font-size:28px}
+.full{width:100%;margin-top:10px}
+input,textarea{width:100%;padding:13px;margin:7px 0 14px;background:#07132f;border:1px solid #45608d;border-radius:9px;color:white}
+label{font-size:13px}
+h2{text-align:center}
+.muted{color:#b8c9ed;font-size:13px;line-height:1.6}
+.video{height:380px;border-radius:15px;background:linear-gradient(145deg,#1252a0,#07132f,#9f2344);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}
+.video .logo{font-size:70px}
 .actions{display:flex;justify-content:space-around;margin:12px 0}
-.actions button{background:transparent;font-size:16px}
-.publish{width:100%;background:linear-gradient(90deg,#ed2548,#a90c35);font-size:17px;padding:16px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#0c1d42;border-top:1px solid #36528a;display:flex;justify-content:space-around;padding:12px 2px}
-nav button{background:transparent;font-size:12px;padding:5px}
-footer{height:70px}
-#preview{width:100%;max-height:350px;margin-top:12px;border-radius:12px}
-@media(max-width:420px){.brand h1{font-size:20px}.mark{font-size:25px}.post{min-height:420px}}
+.actions button{background:transparent;font-size:15px}
+.avatar{font-size:65px;text-align:center}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#10234b;border-top:1px solid #385080;display:flex;justify-content:space-around;padding:9px 2px}
+nav button{background:transparent;font-size:11px;padding:6px}
+footer{height:75px}
 </style>
 </head>
 <body>
 <header>
- <div class="brand">
-  <div class="mark">HTK</div>
-  <div><h1>Haiti<span>Tok</span></h1><small>Kreye • Pataje • Pwofite</small></div>
+ <div>
+  <div class="logo">HT<span>K</span> HaitiTok 🇭🇹</div>
+  <div class="sub">Kreye • Pataje • Pwofite</div>
  </div>
- <button class="login" onclick="alert('Paj koneksyon ap vini!')">Konekte</button>
+ <button class="red" onclick="show('login')">Konekte</button>
 </header>
 
 <main>
- <div class="tabs">
-  <button class="active" onclick="changeTab(this)">▶ Pou ou</button>
-  <button onclick="changeTab(this)">Abònman</button>
-  <button onclick="changeTab(this)">Dekouvri</button>
+<section id="home" class="page active">
+ <div class="hero">
+  <div class="logo">HT<span>K</span></div>
+  <h2>Byenveni sou HaitiTok</h2>
+  <p>Kreye • Pataje • Pwofite</p>
+  <p>Yon sèl kominote, tout mond lan 🌍🇭🇹</p>
+  <button class="red full" onclick="show('register')">Kreye kont mwen</button>
+  <button class="full" onclick="show('login')">Mwen deja gen kont</button>
  </div>
-
- <section class="post">
+ <h3>🎬 Videyo pou ou</h3>
+ <div class="video">
   <div>
-   <div class="flag">🇭🇹</div>
-   <div class="logo-big">HT<span>K</span></div>
+   <div class="logo">HT<span>K</span></div>
    <h2>HaitiTok</h2>
-   <div class="slogan">Kreye • Pataje • Pwofite</div>
-   <p>Byenveni nan kominote nou an!</p>
-   <p>🌍 Yon sèl kominote, tout mond lan.</p>
-   <div style="font-size:25px">🔵 🔴 ⚪</div>
+   <p>Premye videyo kominote nou an ap vini!</p>
   </div>
- </section>
-
- <div class="info">
-  <b>@HaitiTok_Official 🇭🇹</b>
-  <p>Ann kreye, pataje epi grandi ansanm! #HTK #HaitiTok</p>
  </div>
-
  <div class="actions">
   <button onclick="like(this)">♡ 0</button>
   <button onclick="alert('Kòmantè ap vini!')">💬 Kòmante</button>
   <button onclick="share()">↗ Pataje</button>
  </div>
+</section>
 
- <button class="publish" onclick="document.getElementById('video').click()">＋ Pibliye yon videyo</button>
- <input id="video" type="file" accept="video/*" hidden onchange="showVideo(this)">
- <video id="preview" controls hidden></video>
- <div id="status"></div>
-</main>
+<section id="register" class="page panel">
+ <h2>🇭🇹 Kreye kont HTK</h2>
+ <form id="registerForm">
+  <label>Non konplè</label>
+  <input id="name" required placeholder="Non ou">
+  <label>Non itilizatè</label>
+  <input id="username" required placeholder="@NonItilizate">
+  <label>Adrès imèl</label>
+  <input id="email" type="email" required placeholder="imel@example.com">
+  <label>Modpas</label>
+  <input id="password" type="password" minlength="8" required placeholder="Omwen 8 karaktè">
+  <button class="red full">Kreye kont mwen</button>
+ </form>
+ <p class="muted">Ou deja gen kont?</p>
+ <button class="full" onclick="show('login')">Konekte</button>
+</section>
+
+<section id="login" class="page panel">
+ <h2>Konekte sou HTK</h2>
+ <form id="loginForm">
+  <label>Imèl</label>
+  <input id="loginEmail" type="email" required placeholder="Imèl ou">
+  <label>Modpas</label>
+  <input id="loginPassword" type="password" required placeholder="Modpas ou">
+  <button class="red full">Konekte</button>
+ </form>
+ <button class="full" onclick="show('register')">Kreye yon kont</button>
+</section>
+
+<section id="profile" class="page panel">
+ <div class="avatar">👤</div>
+ <h2 id="pName">Pwofil mwen</h2>
+ <p id="pUser" class="muted" style="text-align:center"></p>
+ <div class="actions">
+  <span>0 Abonnés</span><span>0 Videyo</span>
+ </div>
+ <button class="full" onclick="show('edit')">Modifye pwofil</button>
+ <button class="red full" onclick="logout()">Dekonekte</button>
+</section>
+
+<section id="edit" class="page panel">
+ <h2>Modifye pwofil</h2>
+ <label>Non konplè</label>
+ <input id="editName">
+ <label>Non itilizatè</label>
+ <input id="editUser">
+ <button class="red full" onclick="saveProfile()">Anrejistre</button>
+</section>
+
+<section id="discover" class="page panel">
+ <h2>🔎 Dekouvri</h2>
+ <p>Chèche kreyatè ak videyo sou HaitiTok.</p>
+ <input placeholder="Chèche sou HaitiTok...">
+ <p class="muted">Nouvo kreyatè ap parèt isit la.</p>
+</section>
+
+<section id="create" class="page panel">
+ <h2>＋ Kreye videyo</h2>
+ <p>Chwazi yon videyo pou demonstrasyon.</p>
+ <input type="file" accept="video/*" id="videoFile">
+ <video id="videoPreview" controls style="width:100%;display:none"></video>
+ <p class="muted">Videyo a poko ap pibliye sou sèvè. Fonksyon upload reyèl la ap vini.</p>
+</section>
+
+<section id="messages" class="page panel">
+ <h2>✉ Mesaj</h2>
+ <p class="muted">Sistèm mesaj prive a ap vini.</p>
+</section>
+<p id="notice" class="muted"></p>
 <footer></footer>
+</main>
+
 <nav>
- <button onclick="location.reload()">⌂<br>Akèy</button>
- <button onclick="alert('Dekouvri ap vini!')">⌕<br>Dekouvri</button>
- <button onclick="document.getElementById('video').click()">＋<br>Kreye</button>
- <button onclick="alert('Mesaj ap vini!')">✉<br>Mesaj</button>
- <button onclick="alert('Pwofil ap vini!')">●<br>Pwofil</button>
+ <button onclick="show('home')">⌂<br>Akèy</button>
+ <button onclick="show('discover')">⌕<br>Dekouvri</button>
+ <button onclick="show('create')">＋<br>Kreye</button>
+ <button onclick="show('messages')">✉<br>Mesaj</button>
+ <button onclick="openProfile()">●<br>Pwofil</button>
 </nav>
+
 <script>
-function changeTab(btn){
- document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
- btn.classList.add('active');
+function show(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
 }
 function like(btn){
  let n=Number(btn.dataset.count||0)+1;
@@ -100,16 +163,71 @@ function like(btn){
  btn.innerText='♥ '+n;
 }
 function share(){
- if(navigator.share) navigator.share({title:'HaitiTok HTK',url:location.href});
- else alert('Pataje lyen HaitiTok la ak zanmi ou!');
+ if(navigator.share)navigator.share({title:'HTK HaitiTok',url:location.href});
+ else alert('Kopye lyen HaitiTok la pou pataje!');
 }
-function showVideo(input){
- if(!input.files.length)return;
- let url=URL.createObjectURL(input.files[0]);
- let v=document.getElementById('preview');
- v.src=url;v.hidden=false;
- document.getElementById('status').innerText='Videyo chwazi pou demonstrasyon. Upload sou sèvè poko aktive.';
+function users(){
+ try{return JSON.parse(localStorage.getItem('htk_users')||'[]')}
+ catch(e){return []}
 }
+function current(){
+ return localStorage.getItem('htk_session');
+}
+document.getElementById('registerForm').onsubmit=function(e){
+ e.preventDefault();
+ let name=document.getElementById('name').value.trim();
+ let username=document.getElementById('username').value.trim().replace(/^@/,'');
+ let email=document.getElementById('email').value.trim().toLowerCase();
+ let password=document.getElementById('password').value;
+ let list=users();
+ if(list.some(u=>u.email===email||u.username.toLowerCase()===username.toLowerCase())){
+  alert('Imèl oswa non itilizatè deja itilize.');
+  return;
+ }
+ list.push({name,username,email,password});
+ localStorage.setItem('htk_users',JSON.stringify(list));
+ localStorage.setItem('htk_session',email);
+ this.reset();
+ openProfile();
+};
+document.getElementById('loginForm').onsubmit=function(e){
+ e.preventDefault();
+ let email=document.getElementById('loginEmail').value.trim().toLowerCase();
+ let password=document.getElementById('loginPassword').value;
+ let u=users().find(x=>x.email===email&&x.password===password);
+ if(!u){alert('Imèl oswa modpas pa kòrèk.');return;}
+ localStorage.setItem('htk_session',email);
+ this.reset();
+ openProfile();
+};
+function openProfile(){
+ let u=users().find(x=>x.email===current());
+ if(!u){show('login');return;}
+ document.getElementById('pName').innerText=u.name;
+ document.getElementById('pUser').innerText='@'+u.username;
+ document.getElementById('editName').value=u.name;
+ document.getElementById('editUser').value=u.username;
+ show('profile');
+}
+function saveProfile(){
+ let list=users();
+ let u=list.find(x=>x.email===current());
+ if(!u){show('login');return;}
+ u.name=document.getElementById('editName').value.trim();
+ u.username=document.getElementById('editUser').value.trim().replace(/^@/,'');
+ localStorage.setItem('htk_users',JSON.stringify(list));
+ openProfile();
+}
+function logout(){
+ localStorage.removeItem('htk_session');
+ show('home');
+}
+document.getElementById('videoFile').onchange=function(){
+ if(!this.files[0])return;
+ let video=document.getElementById('videoPreview');
+ video.src=URL.createObjectURL(this.files[0]);
+ video.style.display='block';
+};
 </script>
 </body>
 </html>
